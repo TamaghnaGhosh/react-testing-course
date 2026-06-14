@@ -1,0 +1,68 @@
+{
+  "project": "GitHub User Finder",
+  "applicationUrl": "http://localhost:5173",
+  "testingType": "Frontend",
+  "testCases": [
+    {
+      "id": "TC001",
+      "title": "Search for an existing GitHub user",
+      "description": "Verify the app displays profile details and repositories for a valid GitHub username.",
+      "category": "Functional",
+      "priority": "High",
+      "steps": [
+        "Open the application at http://localhost:5173",
+        "Enter 'piyush-eon' in the input field labeled 'GitHub username'",
+        "Click the 'Search' button",
+        "Wait for the profile card to render",
+        "Verify the username '@piyush-eon' is visible",
+        "Verify the public repos, followers, and following metrics are displayed",
+        "Verify the 'Recent Repositories' section appears"
+      ],
+      "expectedResult": "The user profile and repository list display correctly for the searched GitHub username."
+    },
+    {
+      "id": "TC002",
+      "title": "Show error for a nonexistent GitHub user",
+      "description": "Verify the app displays a user-friendly error when the GitHub username does not exist.",
+      "category": "Functional",
+      "priority": "High",
+      "steps": [
+        "Open the application at http://localhost:5173",
+        "Enter 'thisuserdoesnotexist12345' in the input field labeled 'GitHub username'",
+        "Click the 'Search' button",
+        "Wait for the error message to appear",
+        "Verify the error text contains 'User \"thisuserdoesnotexist12345\" not found on GitHub.'"
+      ],
+      "expectedResult": "A clear error message is shown when the requested GitHub user cannot be found."
+    },
+    {
+      "id": "TC003",
+      "title": "Validate empty search input",
+      "description": "Verify that submitting the search form with no username shows a validation warning.",
+      "category": "Functional",
+      "priority": "Medium",
+      "steps": [
+        "Open the application at http://localhost:5173",
+        "Ensure the search input is empty",
+        "Click the 'Search' button",
+        "Wait for the validation error to appear",
+        "Verify the validation text 'Please enter a GitHub username.' is visible"
+      ],
+      "expectedResult": "The app prevents an empty search and shows a validation message."
+    },
+    {
+      "id": "TC004",
+      "title": "Clear the search input",
+      "description": "Verify the input clear button empties the search field.",
+      "category": "Functional",
+      "priority": "Low",
+      "steps": [
+        "Open the application at http://localhost:5173",
+        "Type 'piyush-eon' into the input field labeled 'GitHub username'",
+        "Click the 'Clear input' button",
+        "Verify the search input value is empty"
+      ],
+      "expectedResult": "The clear button resets the search input."
+    }
+  ]
+}

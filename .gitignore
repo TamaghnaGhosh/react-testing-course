@@ -11,14 +11,8 @@ node_modules
 dist
 dist-ssr
 *.local
-/coverage
-clover.xml
-coverage/coverage-final.json
-coverage/clover.xml
 
-coverage/index.html
 
-/testsprite_tests
 .env 
 .env.local
 .vscode
