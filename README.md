@@ -71,3 +71,15 @@ export default defineConfig([
   },
 ])
 ```
+
+### Recommended ai tools
+```
+https://www.testsprite.com/dashboard
+
+```
+
+### Testsprite tools
+
+```
+https://docs.testsprite.com/mcp/getting-started/installation
+```

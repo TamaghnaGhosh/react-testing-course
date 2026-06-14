@@ -1,6 +1,7 @@
 import { logRoles, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import SearchBar from "./SearchBar";
+import userEvent from "@testing-library/user-event";
 
 describe("SearchBar", () => {
   it("renders the input & search button", () => {
@@ -18,4 +19,57 @@ describe("SearchBar", () => {
 
     expect(screen.getByRole("button", { name: /search/i })).toBeInTheDocument();
   });
+
+  it("updates the input when the user types", async () => {
+    const user = userEvent.setup();
+    render(<SearchBar onSearch={vi.fn()} loading={false} />);
+
+    await user.type(
+      screen.getByRole("textbox", {
+        name: /github username/i,
+      }),
+      "TamaghnaGhosh",
+    );
+
+    expect(
+      screen.getByRole("textbox", {
+        name: /github username/i,
+      }),
+    ).toHaveValue("TamaghnaGhosh");
+  });
+
+  it("calls onSearch with the typed username when form is submitted", async () => {
+    const user = userEvent.setup();
+    const onSearch = vi.fn();
+    render(<SearchBar onSearch={onSearch} loading={false} />);
+
+    await user.type(
+      screen.getByRole("textbox", {
+        name: /github username/i,
+      }),
+      "TamaghnaGhosh",
+    );
+
+    await user.click(screen.getByRole("button", { name: /search/i }));
+
+    expect(onSearch).toHaveBeenCalledWith("TamaghnaGhosh");
+    expect(onSearch).toHaveBeenCalledTimes(1);
+  });
+
+  it("clear the validation error when the user starts typing", async () => {
+    const user = userEvent.setup();
+    render(<SearchBar onSearch={vi.fn()} loading={false} />);
+
+    await user.click(screen.getByRole("button", { name: /search/i }));
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+
+    await user.type(
+      screen.getByRole("textbox", {
+        name: /github username/i,
+      }),
+      "T",
+    );
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  })
 });
